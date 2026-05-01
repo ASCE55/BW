@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart & Checkout | Blazely Webworks</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .checkout-container {
+            max-width: 1200px;
+            margin: 100px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .cart-section, .payment-section {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .section-header {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 15px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .cart-item-icon {
+            width: 60px; height: 60px; border-radius: 12px;
+            display: flex; justify-content: center; align-items: center; font-size: 1.5rem; color: #fff;
+        }
+
+        .cart-item-info { flex: 1; }
+        .cart-item-info h4 { font-size: 1.1rem; margin-bottom: 5px; }
+        .cart-item-info p { color: rgba(255,255,255,0.6); font-size: 0.9rem; }
+        
+        .cart-item-price { font-weight: 700; font-size: 1.2rem; }
+
+        .btn-remove {
+            background: transparent; border: none; color: #ff416c; cursor: pointer; font-size: 1.2rem; margin-left: 20px; transition: 0.3s;
+        }
+        .btn-remove:hover { transform: scale(1.1); }
+
+        /* Payment Form */
+        .payment-methods {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .method-btn {
+            flex: 1;
+            padding: 15px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .method-btn.active { background: rgba(170, 119, 255, 0.2); border-color: #aa77ff; }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; color: rgba(255,255,255,0.7); font-size: 0.9rem; }
+        .form-input {
+            width: 100%;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 12px 15px;
+            border-radius: 10px;
+            color: #fff;
+            font-family: var(--font-main);
+            outline: none;
+        }
+        .form-input:focus { border-color: #aa77ff; }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+
+        .total-row {
+            display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 700; margin: 20px 0; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .btn-checkout {
+            width: 100%;
+            background: linear-gradient(135deg, #aa77ff, #7b4b94);
+            color: #fff;
+            border: none;
+            padding: 18px;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(170, 119, 255, 0.3);
+            transition: 0.3s;
+        }
+        .btn-checkout:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(170, 119, 255, 0.5); }
+
+        @media (max-width: 900px) {
+            .checkout-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-container">
+        <div class="sky-gradient"></div>
+        <div class="glowing-orb orb-purple"></div>
+        <div class="floor-section"><div class="grid-overlay"></div></div>
+    </div>
+
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="nav-logo">
+            <div class="logo-icon"><div class="logo-shape"></div></div>
+            <h2>BLAZELY</h2>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Back to Store</a>
+        </div>
+    </nav>
+
+    <div class="checkout-container">
+        <!-- Cart Items -->
+        <div class="cart-section">
+            <h2 class="section-header">Shopping Cart</h2>
+            
+            <div id="cart-items-container">
+                <!-- Items will be injected by script.js -->
+            </div>
+        </div>
+
+        <!-- Payment Details -->
+        <div class="payment-section">
+            <h2 class="section-header">Payment Details</h2>
+            
+            <div class="payment-methods">
+                <button class="method-btn active"><i class="fa-brands fa-cc-visa"></i> Card</button>
+                <button class="method-btn"><i class="fa-brands fa-paypal"></i> PayPal</button>
+                <button class="method-btn"><i class="fa-brands fa-bitcoin"></i> Crypto</button>
+            </div>
+
+            <form>
+                <div class="form-group">
+                    <label>Cardholder Name</label>
+                    <input type="text" class="form-input" placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Card Number</label>
+                    <input type="text" class="form-input" placeholder="0000 0000 0000 0000">
+                </div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Expiry (MM/YY)</label>
+                        <input type="text" class="form-input" placeholder="12/26">
+                    </div>
+                    <div class="form-group">
+                        <label>CVV</label>
+                        <input type="text" class="form-input" placeholder="123">
+                    </div>
+                </div>
+
+                <div class="total-row">
+                    <span>Total Amount</span>
+                    <span style="color: #aa77ff;" id="checkout-total">$0.00</span>
+                </div>
+
+                <button type="button" class="btn-checkout" id="pay-btn">Pay Now</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="db.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

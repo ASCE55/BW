@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore | Blazely Webworks</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .explore-header {
+            text-align: center;
+            padding: 100px 20px 40px;
+            position: relative;
+            z-index: 10;
+        }
+        .explore-header h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+        .filter-search {
+            max-width: 600px;
+            margin: 0 auto 50px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 30px;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+        }
+        .filter-search input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-family: var(--font-main);
+            font-size: 1.1rem;
+            outline: none;
+            padding-left: 15px;
+        }
+        .hidden-item {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-container">
+        <div class="sky-gradient"></div>
+        <div class="glowing-orb orb-purple"></div>
+        
+        <!-- Premium Floating Tech Monograms -->
+        <div class="floating-tech f-1"><i class="fa-brands fa-figma"></i></div>
+        <div class="floating-tech f-2"><i class="fa-solid fa-code"></i></div>
+        <div class="floating-tech f-3"><i class="fa-brands fa-discord"></i></div>
+        <div class="floating-tech f-4"><i class="fa-solid fa-pen-nib"></i></div>
+        <div class="floating-tech f-5"><i class="fa-brands fa-react"></i></div>
+        <div class="floating-tech f-6"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+        
+        <div class="floor-section"><div class="grid-overlay"></div></div>
+    </div>
+
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="nav-logo">
+            <div class="logo-icon"><div class="logo-shape"></div></div>
+            <h2>BLAZELY</h2>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#about">About Us</a>
+            <a href="#" class="active">Explore</a>
+        </div>
+        <div class="nav-action">
+            <a href="cart.html" class="icon-btn" style="position: relative;">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cart-count" style="position: absolute; top: -5px; right: -5px; background: #ff416c; color: white; font-size: 10px; width: 18px; height: 18px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: bold;">0</span>
+            </a>
+            <a href="login.html" class="btn-get-started" id="auth-link">Login</a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="explore-header reveal">
+            <h1>Explore <span class="dot">Catalog</span></h1>
+            <div class="filter-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="catalog-search" placeholder="Search services and products...">
+            </div>
+        </div>
+
+        <!-- Services Section -->
+        <section class="catalog-section reveal" id="services">
+            <h2 class="section-title">All <span class="dot">Services</span></h2>
+            <div class="catalog-grid" id="services-grid">
+                <div class="catalog-item searchable-item">
+                    <div class="item-icon bg-blue"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <div class="item-info">
+                        <h4 class="item-title">Photo Editing</h4>
+                        <p>Professional retouching, manipulation, and color grading.</p>
+                        <strong style="color: #aa77ff; display: block; margin-top: 5px;">$49.00</strong>
+                    </div>
+                    <button class="btn-buy" onclick="DB.addToCart('p2')"><i class="fa-solid fa-cart-plus"></i></button>
+                </div>
+                <div class="catalog-item searchable-item">
+                    <div class="item-icon bg-red"><i class="fa-solid fa-video"></i></div>
+                    <div class="item-info">
+                        <h4 class="item-title">Video Editing</h4>
+                        <p>High-quality cuts, transitions, effects, and motion graphics.</p>
+                        <strong style="color: #aa77ff; display: block; margin-top: 5px;">$99.00</strong>
+                    </div>
+                    <button class="btn-buy" onclick="DB.addToCart('p3')"><i class="fa-solid fa-cart-plus"></i></button>
+                </div>
+                <div class="catalog-item searchable-item">
+                    <div class="item-icon bg-orange"><i class="fa-solid fa-pen-nib"></i></div>
+                    <div class="item-info">
+                        <h4 class="item-title">Logo Design</h4>
+                        <p>Unique, scalable, and memorable brand identities.</p>
+                        <strong style="color: #aa77ff; display: block; margin-top: 5px;">$79.00</strong>
+                    </div>
+                    <button class="btn-buy" onclick="DB.addToCart('p4')"><i class="fa-solid fa-cart-plus"></i></button>
+                </div>
+                <div class="catalog-item searchable-item">
+                    <div class="item-icon bg-green"><i class="fa-brands fa-youtube"></i></div>
+                    <div class="item-info">
+                        <h4 class="item-title">YT Thumbnails</h4>
+                        <p>High CTR, eye-catching thumbnails for your content.</p>
+                        <strong style="color: #aa77ff; display: block; margin-top: 5px;">$25.00</strong>
+                    </div>
+                    <button class="btn-buy" onclick="DB.addToCart('p5')"><i class="fa-solid fa-cart-plus"></i></button>
+                </div>
+                <div class="catalog-item searchable-item">
+                    <div class="item-icon bg-purple"><i class="fa-solid fa-robot"></i></div>
+                    <div class="item-info">
+                        <h4 class="item-title">Custom Discord Bots</h4>
+                        <p>Tailored utility, moderation, and fun bots in JS/Python.</p>
+                        <strong style="color: #aa77ff; display: block; margin-top: 5px;">$150.00</strong>
+                    </div>
+                    <button class="btn-buy" onclick="DB.addToCart('p6')"><i class="fa-solid fa-cart-plus"></i></button>
+                </div>
+                <div class="catalog-item searchable-item">
+                    <div class="item-icon bg-cyan"><i class="fa-solid fa-paint-roller"></i></div>
+                    <div class="item-info">
+                        <h4 class="item-title">Vehicle Liveries</h4>
+                        <p>Custom 4K liveries for your FiveM vehicles & fleets.</p>
+                        <strong style="color: #aa77ff; display: block; margin-top: 5px;">$60.00</strong>
+                    </div>
+                    <button class="btn-buy" onclick="DB.addToCart('p9')"><i class="fa-solid fa-cart-plus"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section class="catalog-section reveal" id="products">
+            <h2 class="section-title">Digital <span class="dot">Products</span></h2>
+            <div class="catalog-grid" id="products-grid">
+                <div class="catalog-item product-card searchable-item">
+                    <div class="item-icon bg-discord"><i class="fa-solid fa-rocket"></i></div>
+                    <div class="item-info">
+                        <h4 class="item-title">Discord Server Boost</h4>
+                        <p>Unlock Level 3 perks for your server instantly.</p>
+                        <strong style="color: #aa77ff; display: block; margin-top: 5px;">$10.00</strong>
+                    </div>
+                    <button class="btn-buy" onclick="DB.addToCart('p10')"><i class="fa-solid fa-cart-plus"></i></button>
+                </div>
+                <div class="catalog-item product-card searchable-item">
+                    <div class="item-icon bg-nitro"><i class="fa-brands fa-discord"></i></div>
+                    <div class="item-info">
+                        <h4 class="item-title">Nitro FA Trial Account</h4>
+                        <p>Full Access Trial Account with 1 month Nitro.</p>
+                        <strong style="color: #aa77ff; display: block; margin-top: 5px;">$5.00</strong>
+                    </div>
+                    <button class="btn-buy" onclick="DB.addToCart('p11')"><i class="fa-solid fa-cart-plus"></i></button>
+                </div>
+                <div class="catalog-item product-card searchable-item">
+                    <div class="item-icon bg-nitro"><i class="fa-solid fa-gem"></i></div>
+                    <div class="item-info">
+                        <h4 class="item-title">Nitro FA Account</h4>
+                        <p>Full Access Account with permanent/yearly Nitro.</p>
+                        <strong style="color: #aa77ff; display: block; margin-top: 5px;">$15.00</strong>
+                    </div>
+                    <button class="btn-buy" onclick="DB.addToCart('p12')"><i class="fa-solid fa-cart-plus"></i></button>
+                </div>
+                <div class="catalog-item product-card searchable-item">
+                    <div class="item-icon bg-pink"><i class="fa-solid fa-masks-theater"></i></div>
+                    <div class="item-info">
+                        <h4 class="item-title">Discord Decorations</h4>
+                        <p>Avatar decorations and custom profile themes.</p>
+                        <strong style="color: #aa77ff; display: block; margin-top: 5px;">$8.00</strong>
+                    </div>
+                    <button class="btn-buy" onclick="DB.addToCart('p13')"><i class="fa-solid fa-cart-plus"></i></button>
+                </div>
+                <div class="catalog-item product-card searchable-item">
+                    <div class="item-icon bg-purple"><i class="fa-solid fa-key"></i></div>
+                    <div class="item-info">
+                        <h4 class="item-title">Discord Nitro (via Login)</h4>
+                        <p>Direct Nitro upgrade applied directly to your main account.</p>
+                        <strong style="color: #aa77ff; display: block; margin-top: 5px;">$25.00</strong>
+                    </div>
+                    <button class="btn-buy" onclick="DB.addToCart('p14')"><i class="fa-solid fa-cart-plus"></i></button>
+                </div>
+            </div>
+        </section>
+        
+        <footer class="glass-footer">
+            <p>&copy; 2026 Blazely Webworks. All rights reserved.</p>
+        </footer>
+    </main>
+
+    <script src="db.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Search functionality
+        const searchInput = document.getElementById('catalog-search');
+        const items = document.querySelectorAll('.searchable-item');
+        
+        // Check if URL has search param from index.html
+        const urlParams = new URLSearchParams(window.location.search);
+        const query = urlParams.get('q');
+        if(query) {
+            searchInput.value = query;
+            filterItems(query);
+        }
+
+        searchInput.addEventListener('keyup', (e) => {
+            filterItems(e.target.value);
+        });
+
+        function filterItems(text) {
+            const lowerText = text.toLowerCase();
+            items.forEach(item => {
+                const title = item.querySelector('.item-title').innerText.toLowerCase();
+                if(title.includes(lowerText)) {
+                    item.classList.remove('hidden-item');
+                } else {
+                    item.classList.add('hidden-item');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

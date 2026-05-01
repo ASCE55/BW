@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Blazely Webworks</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            z-index: 20;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            padding-left: 10px;
+        }
+
+        .sidebar-logo .logo-shape {
+            width: 20px; height: 20px; background: #fff; transform: rotate(45deg); border-radius: 4px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .sidebar-menu li a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            border-radius: 15px;
+            color: rgba(255,255,255,0.7);
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .sidebar-menu li a:hover, .sidebar-menu li a.active {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 40px 50px;
+            overflow-y: auto;
+            z-index: 10;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255,255,255,0.05);
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            color: #fff;
+        }
+
+        .stat-info h4 { color: rgba(255,255,255,0.6); font-weight: 400; margin-bottom: 5px; }
+        .stat-info h2 { font-size: 2rem; font-weight: 700; }
+
+        .table-container {
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 30px;
+        }
+
+        .table-container h3 { margin-bottom: 20px; font-size: 1.3rem; }
+
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        th { color: rgba(255,255,255,0.5); font-weight: 500; font-size: 0.9rem; }
+        
+        .status { padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+        .status.completed { background: rgba(0, 255, 136, 0.2); color: #00ff88; }
+        .status.pending { background: rgba(255, 204, 0, 0.2); color: #ffcc00; }
+
+        /* Disable background scroll effect for admin */
+        .background-container { position: absolute; }
+    </style>
+</head>
+<body>
+
+    <div class="background-container">
+        <div class="sky-gradient"></div>
+        <div class="floor-section"><div class="grid-overlay"></div></div>
+    </div>
+
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-shape"></div>
+            <h2>BLAZELY</h2>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="#" class="active"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+            <li><a href="#"><i class="fa-solid fa-cart-shopping"></i> Orders</a></li>
+            <li><a href="#"><i class="fa-solid fa-box-open"></i> Products</a></li>
+            <li><a href="#"><i class="fa-solid fa-users"></i> Customers</a></li>
+            <li><a href="index.html"><i class="fa-solid fa-store"></i> Back to Store</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="dashboard-header">
+            <div>
+                <h1 style="font-size: 2.5rem;">Overview</h1>
+                <p style="color: rgba(255,255,255,0.6);">Welcome back, Admin</p>
+            </div>
+            <div class="admin-profile">
+                <img src="https://ui-avatars.com/api/?name=Admin&background=aa77ff&color=fff" style="width: 35px; border-radius: 50%;" alt="Admin">
+                <span>Admin</span>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon bg-purple"><i class="fa-solid fa-wallet"></i></div>
+                <div class="stat-info">
+                    <h4>Total Revenue</h4>
+                    <h2>$4,520.00</h2>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon bg-blue"><i class="fa-solid fa-cart-arrow-down"></i></div>
+                <div class="stat-info">
+                    <h4>Active Orders</h4>
+                    <h2>24</h2>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon bg-orange"><i class="fa-solid fa-user-group"></i></div>
+                <div class="stat-info">
+                    <h4>New Customers</h4>
+                    <h2>156</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <h3>Recent Orders</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Product/Service</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#BZ-4092</td>
+                        <td>john.doe@email.com</td>
+                        <td>Discord Server Boost</td>
+                        <td>Today, 10:45 AM</td>
+                        <td>$25.00</td>
+                        <td><span class="status completed">Completed</span></td>
+                    </tr>
+                    <tr>
+                        <td>#BZ-4091</td>
+                        <td>sarah.m@email.com</td>
+                        <td>Web Development Package</td>
+                        <td>Yesterday</td>
+                        <td>$450.00</td>
+                        <td><span class="status pending">Pending</span></td>
+                    </tr>
+                    <tr>
+                        <td>#BZ-4090</td>
+                        <td>gamer123@email.com</td>
+                        <td>Nitro FA Trial Account</td>
+                        <td>Yesterday</td>
+                        <td>$12.00</td>
+                        <td><span class="status completed">Completed</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+</body>
+</html>

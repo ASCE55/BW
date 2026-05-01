@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blazely Webworks | Premium Digital Store</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-container">
+        <!-- Dynamic Sky Background -->
+        <div class="sky-gradient"></div>
+        <div class="glowing-orb orb-purple"></div>
+        <div class="glowing-orb orb-orange"></div>
+        
+        <!-- Premium Floating Tech Monograms -->
+        <div class="floating-tech f-1"><i class="fa-brands fa-figma"></i></div>
+        <div class="floating-tech f-2"><i class="fa-solid fa-code"></i></div>
+        <div class="floating-tech f-3"><i class="fa-brands fa-discord"></i></div>
+        <div class="floating-tech f-4"><i class="fa-solid fa-pen-nib"></i></div>
+        <div class="floating-tech f-5"><i class="fa-brands fa-react"></i></div>
+        <div class="floating-tech f-6"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+
+        <!-- 3D Floor Grid -->
+        <div class="floor-section">
+            <div class="grid-overlay"></div>
+            <div class="winding-path"></div>
+        </div>
+    </div>
+
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="nav-logo">
+            <div class="logo-icon">
+                <div class="logo-shape"></div>
+            </div>
+            <h2>BLAZELY</h2>
+        </div>
+        <div class="nav-links">
+            <a href="#about">About Us</a>
+            <a href="#featured">Featured</a>
+            <a href="explore.html" class="active" style="color: #aa77ff; font-weight: 700;">Explore</a>
+            <a href="#team">Our Team</a>
+            <a href="#reviews">Reviews</a>
+        </div>
+        <div class="nav-action">
+            <a href="cart.html" class="icon-btn" style="position: relative;">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cart-count" style="position: absolute; top: -5px; right: -5px; background: #ff416c; color: white; font-size: 10px; width: 18px; height: 18px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: bold;">0</span>
+            </a>
+            <a href="login.html" class="btn-get-started" id="auth-link">Login</a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1 class="hero-title">Blazely Webworks<span class="dot">.</span></h1>
+            <p class="hero-subtitle">Your Professional Digital Store for Services & Products</p>
+            
+            <div class="search-wrapper">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="hero-search-input" placeholder="Search our catalog..." onkeydown="if(event.key === 'Enter'){ window.location.href='explore.html?q=' + this.value; }">
+                    <button class="btn-year" onclick="window.location.href='explore.html?q=' + document.getElementById('hero-search-input').value">EXPLORE</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section class="about-section reveal" id="about">
+            <div class="about-text">
+                <h2>Who We <span class="dot">Are</span></h2>
+                <p>Blazely Webworks is a premium digital studio specializing in high-end web development, game server customization, and digital artistry. We believe in delivering top-tier solutions that elevate your digital presence.</p>
+                <p>With years of experience in the Discord and FiveM communities, we know exactly what it takes to stand out. Our team works 24/7 to ensure your projects are delivered with perfection.</p>
+            </div>
+            <div class="about-visual">
+                <div class="glass-box">
+                    <h3>24/7</h3>
+                    <p>Dedicated Support</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Cards Section (Top 3) -->
+        <section class="services-cards reveal" id="featured">
+            <!-- Web Dev -->
+            <div class="glass-card card-pink">
+                <div class="card-glow glow-pink"></div>
+                <div class="card-header">
+                    <span class="card-subtitle">Premium Service</span>
+                    <button class="icon-circle"><i class="fa-solid fa-code"></i></button>
+                </div>
+                <div class="card-graphic">
+                    <div class="sphere-container">
+                        <div class="sphere pink-sphere">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <div class="sphere-shadow"></div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3>Web Development</h3>
+                    <p>Modern, responsive, and high-performance websites tailored to your needs.</p>
+                    <div class="card-footer">
+                        <span class="tag"><span class="dot-indicator dot-pink"></span> Available</span>
+                        <button class="arrow-btn"><i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Discord Server -->
+            <div class="glass-card card-purple">
+                <div class="card-glow glow-purple"></div>
+                <div class="card-header">
+                    <span class="card-subtitle">Community</span>
+                    <button class="icon-circle"><i class="fa-brands fa-discord"></i></button>
+                </div>
+                <div class="card-graphic">
+                    <div class="chart-container">
+                        <div class="chart-pieces">
+                            <div class="piece piece-purple"></div>
+                            <div class="piece piece-gold"></div>
+                            <div class="piece piece-blue"></div>
+                        </div>
+                        <div class="play-center">
+                            <i class="fa-brands fa-discord"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3>Discord Setup</h3>
+                    <h3 class="subtitle-bold">& Custom Bots</h3>
+                    <p>Complete server architecture, security, and custom bot programming.</p>
+                    <div class="card-footer">
+                        <span class="tag"><span class="dot-indicator dot-purple"></span> Popular</span>
+                        <button class="arrow-btn"><i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FiveM Scripts -->
+            <div class="glass-card card-gold">
+                <div class="card-glow glow-gold"></div>
+                <div class="card-header">
+                    <span class="card-subtitle">Gaming</span>
+                    <button class="icon-circle"><i class="fa-solid fa-car"></i></button>
+                </div>
+                <div class="card-graphic">
+                    <div class="sphere-container">
+                        <div class="sphere gold-sphere">
+                            <div class="sphere-glass"></div>
+                            <i class="fa-solid fa-gamepad"></i>
+                        </div>
+                        <div class="sphere-shadow"></div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3>FiveM Scripts</h3>
+                    <h3 class="subtitle-bold">& Liveries</h3>
+                    <p>Custom scripts, premium vehicle liveries, and server enhancements.</p>
+                    <div class="card-footer">
+                        <span class="tag"><span class="dot-indicator dot-gold"></span> Hot</span>
+                        <button class="arrow-btn"><i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team / Staffs Section -->
+        <section class="reviews-section reveal" id="team" style="margin-top: 50px;">
+            <h2 class="section-title">Meet Our <span class="dot">Experts</span></h2>
+            <div class="reviews-grid">
+                <div class="review-card" style="text-align: center;">
+                    <img src="https://ui-avatars.com/api/?name=Blazely&background=aa77ff&color=fff&size=100" class="review-avatar" style="width:100px; height:100px; margin: 0 auto 20px;" alt="CEO">
+                    <h3>Blazely</h3>
+                    <p style="color:#aa77ff; font-weight:600; margin-bottom: 15px;">Founder & CEO</p>
+                    <p>"Building digital empires and pushing the boundaries of what's possible on the web."</p>
+                </div>
+                <div class="review-card" style="text-align: center;">
+                    <img src="https://ui-avatars.com/api/?name=Vortex&background=ffcc00&color=fff&size=100" class="review-avatar" style="width:100px; height:100px; margin: 0 auto 20px;" alt="Lead Dev">
+                    <h3>Vortex</h3>
+                    <p style="color:#ffcc00; font-weight:600; margin-bottom: 15px;">Lead Developer</p>
+                    <p>"Specializes in advanced Discord bot architecture and full-stack web applications."</p>
+                </div>
+                <div class="review-card" style="text-align: center;">
+                    <img src="https://ui-avatars.com/api/?name=Nova&background=00ff88&color=fff&size=100" class="review-avatar" style="width:100px; height:100px; margin: 0 auto 20px;" alt="Designer">
+                    <h3>Nova</h3>
+                    <p style="color:#00ff88; font-weight:600; margin-bottom: 15px;">Lead Designer</p>
+                    <p>"Crafting pixel-perfect UI/UX designs, stunning logos, and dynamic video edits."</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="explore.html" class="btn-discord" style="background: linear-gradient(135deg, #aa77ff, #ff7b8d); border: none;">Explore Full Catalog <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section class="reviews-section reveal" id="reviews">
+            <h2 class="section-title">Client <span class="dot">Reviews</span></h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="https://ui-avatars.com/api/?name=Alex&background=aa77ff&color=fff" class="review-avatar" alt="Alex">
+                        <div>
+                            <h4>Alex G.</h4>
+                            <div class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        </div>
+                    </div>
+                    <p>"Blazely Webworks completely transformed my Discord server. The custom bots are flawless and the support team is always there!"</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="https://ui-avatars.com/api/?name=Sarah&background=ffcc00&color=fff" class="review-avatar" alt="Sarah">
+                        <div>
+                            <h4>Sarah M.</h4>
+                            <div class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+                        </div>
+                    </div>
+                    <p>"Amazing web development service. Fast, responsive, and the glassmorphic design they delivered was exactly what I wanted."</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="https://ui-avatars.com/api/?name=Chris&background=00ff88&color=fff" class="review-avatar" alt="Chris">
+                        <div>
+                            <h4>Chris P.</h4>
+                            <div class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        </div>
+                    </div>
+                    <p>"The FiveM liveries are incredibly detailed. Great prices and instant delivery for the Nitro FA trial accounts too. Highly recommend."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 24/7 Support Banner -->
+        <section class="support-banner reveal" id="support">
+            <h2>Need Help? We're Here <span class="dot">24/7</span></h2>
+            <p>Our dedicated support team is available round the clock to assist you with any inquiries, custom orders, or technical support.</p>
+            <a href="https://discord.gg/yourinvite" target="_blank" class="btn-discord">
+                <i class="fa-brands fa-discord"></i> Open a Ticket
+            </a>
+        </section>
+        
+        <!-- Discord Floating Widget -->
+        <a href="https://discord.gg/yourinvite" target="_blank" class="discord-widget">
+            <i class="fa-brands fa-discord"></i>
+            <span>Support Ticket</span>
+        </a>
+
+        <footer class="glass-footer">
+            <p>&copy; 2026 Blazely Webworks. All rights reserved.</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

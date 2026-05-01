@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | Blazely Webworks</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { padding-top: 100px; }
+        
+        .product-showcase {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .product-visual {
+            background: rgba(15, 15, 15, 0.9);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            box-shadow: inset 0 0 50px rgba(255, 204, 0, 0.05);
+            animation: pulse-border 3s infinite alternate;
+        }
+
+        .product-visual i {
+            font-size: 8rem;
+            color: var(--accent-gold);
+            text-shadow: 0 0 30px var(--accent-gold-glow);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .product-details {
+            background: rgba(10, 10, 10, 0.85);
+            padding: 40px;
+            border-left: 3px solid var(--accent-gold);
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%);
+        }
+
+        .product-category {
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .product-title {
+            font-size: 3rem;
+            color: #fff;
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+
+        .product-price {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            font-family: var(--font-heading);
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px rgba(255, 204, 0, 0.3);
+        }
+
+        .product-desc {
+            color: #ccc;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            padding: 15px 40px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            text-decoration: none;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: 1px solid #555;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #fff;
+        }
+
+        @media (max-width: 900px) {
+            .product-showcase { grid-template-columns: 1fr; }
+            .product-visual { padding: 40px; }
+            .product-visual i { font-size: 5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div id="particles-js"></div>
+    </div>
+
+    <!-- Glowing Cursor -->
+    <div class="cursor-glow"></div>
+
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="nav-logo">
+            <a href="index.html" style="text-decoration: none; color: white;"><h2>BLAZEL<span class="highlight-gold">Y</span></h2></a>
+        </div>
+        <div class="nav-links">
+            <a href="login.html" id="auth-link"><i class="fa-solid fa-user"></i> Login</a>
+            <a href="cart.html" class="cart-btn">
+                <i class="fa-solid fa-shopping-cart"></i>
+                <span id="cart-count">0</span>
+            </a>
+        </div>
+    </nav>
+
+    <main>
+        <div id="product-container" class="product-showcase reveal active">
+            <!-- Rendered via JavaScript -->
+            <h2 style="color: white; text-align: center; grid-column: 1 / -1;">Initializing Databanks...</h2>
+        </div>
+    </main>
+
+    <!-- Particles.js library -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="db.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+            const container = document.getElementById('product-container');
+
+            if (!productId || typeof DB === 'undefined') {
+                container.innerHTML = `<div style="text-align: center; color: #ff3333; grid-column: 1/-1;"><h3>Error: Product ID not found or database offline.</h3><br><a href="index.html" class="btn-secondary">Return to Hub</a></div>`;
+                return;
+            }
+
+            const product = DB.getProductById(productId);
+
+            if (!product) {
+                container.innerHTML = `<div style="text-align: center; color: #ff3333; grid-column: 1/-1;"><h3>Error: Product [${productId}] does not exist.</h3><br><a href="index.html" class="btn-secondary">Return to Hub</a></div>`;
+                return;
+            }
+
+            // Update Page Title
+            document.title = `${product.name} | Blazely Webworks`;
+
+            // Dummy descriptions based on category
+            let dummyDesc = "Acquire premium digital assets from Blazely Webworks. High-quality execution, lightning-fast delivery, and guaranteed satisfaction.";
+            if (product.category === 'Services') {
+                dummyDesc = `Elevate your digital presence with our professional ${product.name} service. Our elite operatives will work closely with you to ensure your vision is realized with pixel-perfect precision and cutting-edge performance. Secure your slot in our databanks today.`;
+            } else if (product.category === 'Products') {
+                dummyDesc = `Gain immediate access to ${product.name}. This premium digital product is delivered instantly upon transaction clearance. Enhance your digital footprint and unlock new capabilities within your ecosystem.`;
+            }
+
+            // Render Product
+            container.innerHTML = `
+                <div class="product-visual">
+                    <i class="fa-solid ${product.icon}"></i>
+                </div>
+                <div class="product-details">
+                    <span class="product-category">${product.category}</span>
+                    <h1 class="product-title">${product.name}</h1>
+                    <div class="product-price">$${product.price}</div>
+                    <p class="product-desc">${dummyDesc}</p>
+                    
+                    <div class="action-buttons">
+                        <button class="btn-primary" onclick="DB.addToCart('${product.id}')">
+                            <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                        </button>
+                        <a href="index.html" class="btn-secondary">
+                            <i class="fa-solid fa-arrow-left"></i> Back
+                        </a>
+                    </div>
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>
